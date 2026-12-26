@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQLite Performance Tuning"
+  short_description: "Diagnose slow SQLite queries and write contention"
+  default_prompt: "Use $sqlite-performance-tuning to find the bottleneck in this SQLite workload and verify a fix without weakening durability."
