@@ -1,6 +1,6 @@
 # Vaquero Labs Skills
 
-Agent skills for diagnosing performance problems and testing changes against real workloads. Install either skill with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
+Agent skills for database performance and responsive, reliable user interfaces. Install a skill with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
 
 ## [SQLite performance tuning](skills/sqlite-performance-tuning/SKILL.md)
 
@@ -44,9 +44,21 @@ python3 skills/postgres-performance-tuning/scripts/compare_contention.py --clien
 
 The [experiment](skills/postgres-performance-tuning/references/contention.md#run-the-local-experiment) starts a disposable local cluster. It moves a client delay from before an update to after it, while the transaction holds the row lock. Compare uniform traffic, skewed traffic, and writes to one row.
 
+## [Immediate intent](skills/immediate-intent/SKILL.md)
+
+Give users immediate feedback while a server-backed change is pending. A card can move as soon as you drop it, show “Moving to Review…” during the save, and return to its last confirmed column if the server rejects the move.
+
+```sh
+npx skills add vaquero-labs/skills --skill immediate-intent
+```
+
+> Use $immediate-intent to review our autosave form. Keep newer edits visible when an older save finishes, and show what happens if the server saves the draft but the reply never arrives.
+
+The [recovery guide](skills/immediate-intent/references/reconciliation.md) covers overlapping edits, undo, offline queues, and ways to test delayed or missing replies.
+
 ## Tests
 
-Run `python3 -m unittest discover -s tests`. The PostgreSQL integration test skips when local server tools are unavailable.
+Run the database skill tests with `python3 -m unittest discover -s tests`. The PostgreSQL integration test skips when local server tools are unavailable.
 
 ## License
 

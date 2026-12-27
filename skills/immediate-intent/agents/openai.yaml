@@ -1,0 +1,4 @@
+interface:
+  display_name: "Immediate Intent UX"
+  short_description: "Show pending changes until the server confirms them"
+  default_prompt: "Use $immediate-intent to make this action respond immediately and handle delayed, failed, or out-of-order saves."
