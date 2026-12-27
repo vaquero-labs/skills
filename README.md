@@ -1,12 +1,10 @@
 # Vaquero Labs Skills
 
-Agent skills for diagnosing performance problems and testing changes against real workloads.
+Agent skills for diagnosing performance problems and testing changes against real workloads. Install either skill with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
 
 ## [SQLite performance tuning](skills/sqlite-performance-tuning/SKILL.md)
 
 Find out why a query is slow, why writes queue up, or why latency spikes as the write-ahead log grows. The skill walks through query plans, transaction timing, and how to verify a change without weakening durability.
-
-Install with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
 
 ```sh
 npx skills add vaquero-labs/skills --skill sqlite-performance-tuning
@@ -26,7 +24,29 @@ python3 skills/sqlite-performance-tuning/scripts/compare_batches.py --burst 64 -
 
 Compare requests per second, commits per second, and latency. Repeat with `--burst 1` to see what happens when there is no queue to drain. The experiment draws on [Anders Murphy's SQLite benchmark](https://andersmurphy.com/2025/12/02/100000-tps-over-a-billion-rows-the-unreasonable-effectiveness-of-sqlite.html). For the tradeoffs and failure cases, see [the write path](skills/sqlite-performance-tuning/references/write-path.md).
 
-Run the correctness tests with `python3 -m unittest discover -s tests`.
+## [PostgreSQL performance tuning](skills/postgres-performance-tuning/SKILL.md)
+
+Separate slow queries, connection pool waits, and row lock contention. The skill uses [a live activity snapshot](skills/postgres-performance-tuning/scripts/activity.sql) and execution plans to identify which change to test first.
+
+```sh
+npx skills add vaquero-labs/skills --skill postgres-performance-tuning
+```
+
+> Use $postgres-performance-tuning to investigate why checkout slows down when everyone orders the same SKU. Check which sessions block writes and test a fix that preserves inventory limits.
+
+### Try the row lock experiment
+
+Run this from a local checkout as a non-root Unix user with Python 3 and PostgreSQL 16+ tools (`initdb`, `pg_ctl`, `psql`, `pgbench`) on your path.
+
+```sh
+python3 skills/postgres-performance-tuning/scripts/compare_contention.py --clients 8 --delay-ms 5
+```
+
+The [experiment](skills/postgres-performance-tuning/references/contention.md#run-the-local-experiment) starts a disposable local cluster. It moves a client delay from before an update to after it, while the transaction holds the row lock. Compare uniform traffic, skewed traffic, and writes to one row.
+
+## Tests
+
+Run `python3 -m unittest discover -s tests`. The PostgreSQL integration test skips when local server tools are unavailable.
 
 ## License
 

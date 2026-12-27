@@ -1,0 +1,4 @@
+interface:
+  display_name: "PostgreSQL Performance Tuning"
+  short_description: "Diagnose PostgreSQL query, pool, and lock bottlenecks"
+  default_prompt: "Use $postgres-performance-tuning to identify what limits throughput in this PostgreSQL workload and verify a fix without weakening consistency."
