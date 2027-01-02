@@ -1,6 +1,16 @@
 # Vaquero Labs Skills
 
-Agent skills for database performance and responsive, reliable user interfaces. Install a skill with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
+Agent skills for database design, database performance, and responsive, reliable user interfaces. Install a skill with the [Skills CLI](https://github.com/vercel-labs/skills) from your project directory.
+
+## [Database design review](skills/database-design-review/SKILL.md)
+
+Check whether the database can represent real business events and answer the questions users ask. The skill uses Michael J. Hernandez's [*Database Design for Mere Mortals*](https://www.informit.com/store/database-design-for-mere-mortals-9780136788058) for the logical model and [33 implementation checks](skills/database-design-review/references/implementation.md) drawn from [Database Deslop](https://dbdeslop.com/) for SQL and application behavior.
+
+```sh
+npx skills add vaquero-labs/skills --skill database-design-review
+```
+
+> Use $database-design-review to evaluate our library schema and checkout transaction. A copy can have only one open loan, and we must keep its full lending history. Show which cases the schema permits and how to test each fix.
 
 ## [SQLite performance tuning](skills/sqlite-performance-tuning/SKILL.md)
 

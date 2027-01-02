@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Design Review"
+  short_description: "Check relational schemas against business rules"
+  default_prompt: "Use $database-design-review to evaluate this database using Database Design for Mere Mortals, show which business rules can fail, and explain how to verify each fix."
